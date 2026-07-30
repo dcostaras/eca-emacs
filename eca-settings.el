@@ -182,6 +182,11 @@ When SESSION is provided, cache its ID so that
     (setq-local tab-line-close-button-show nil)
     (setq-local tab-line-separator "")
     (face-remap-add-relative 'tab-line :height 0.9)
+    ;; Clear any `tab-line-format' inherited from a global tab-line client
+    ;; (e.g. centaur-tabs) so `tab-line-mode' does not warn that the format
+    ;; was "set outside of tab-line-mode" and bail; the panel's own format
+    ;; is installed right after.
+    (setq-local tab-line-format nil)
     (tab-line-mode 1)
     (setq-local tab-line-format
                 '(:eval (eca-settings--tab-line-with-close)))))

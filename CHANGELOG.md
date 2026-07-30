@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bugfix: chat and settings tab-lines no longer disappear when a global tab-line client (e.g. `centaur-tabs` with `centaur-tabs-display-line` set to `tab-line`) has already set the default `tab-line-format`. `tab-line-mode` only installs its own renderer when the buffer's `tab-line-format` is nil or its own default, otherwise it warns `tab-line-format set outside of tab-line-mode` and leaves the foreign value in place (which the other client then blanks in dedicated/side windows). ECA now resets the buffer-local `tab-line-format` before enabling `tab-line-mode`, so its own tabs render and the warning is gone.
+
 ## 0.10.0
 
 - Bugfix: restore the status colors of the `mcps:` counts in the chat header-line, lost in #288 which overrode the per-status faces with `eca-chat-option-value-face`; that face is now merged with lower priority so both apply.

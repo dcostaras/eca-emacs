@@ -3472,6 +3472,14 @@ CHILD, NAME, DOCSTRING and BODY are passed down."
                                      'keymap eca-chat--tab-close-map
                                      'mouse-face 'tab-line-close-highlight
                                      'help-echo "Click to close tab"))
+             ;; Clear any `tab-line-format' inherited from a global tab-line
+             ;; client (e.g. centaur-tabs sets the default to
+             ;; `(:eval (centaur-tabs-line))').  `tab-line-mode' only installs
+             ;; its own renderer when the format is nil or already its default;
+             ;; otherwise it warns and leaves the foreign value in place, so
+             ;; eca's tabs never render.  Reset it first so the mode wires in
+             ;; `eca-chat--tab-line-tabs'.
+             (setq-local tab-line-format nil)
              (tab-line-mode 1))
 
            ;; Keep session last-chat-buffer in sync with the displayed chat
